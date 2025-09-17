@@ -1,0 +1,108 @@
+/* -----------------------------
+   Profile Section
+----------------------------- */
+.profile-container {
+    width: 160px;
+    height: 160px;
+    background-color: #198754; /* Bootstrap 5 success green */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5px;
+    margin: 0 auto;
+}
+
+.profile_picture {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* -----------------------------
+   Product Images
+----------------------------- */
+.product-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px 12px 0 0;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.product-img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 16px rgba(56, 249, 215, 0.3);
+}
+
+/* -----------------------------
+   Dashboard Background
+----------------------------- */
+.dashboard-bg {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    min-height: 100vh;
+    padding-top: 40px;
+}
+
+/* -----------------------------
+   Card Glass Effect
+----------------------------- */
+.card-glass {
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 18px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* -----------------------------
+   Buttons & Toggle
+----------------------------- */
+.btn-toggle {
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+/* -----------------------------
+   Fade-in Animation
+----------------------------- */
+.fade-in {
+    animation: fadeIn 0.7s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* -----------------------------
+   Responsive Adjustments
+----------------------------- */
+@media (max-width: 768px) {
+    .profile-container {
+        width: 120px;
+        height: 120px;
+    }
+    .profile {
+        width: 110px;
+        height: 110px;
+    }
+    .product-img {
+        height: 150px;
+    }
+}
+
+@media (max-width: 576px) {
+    .profile-container {
+        width: 100px;
+        height: 100px;
+    }
+    .profile {
+        width: 90px;
+        height: 90px;
+    }
+    .product-img {
+        height: 120px;
+    }
+}

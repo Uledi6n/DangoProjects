@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Dashboard{% endblock title %}
+
+{% block contents %}
+<div class="container-fluid">
+    <div class="row">
+        <!-- Left Column -->
+        <div class="col-md-4 mt-4">
+            <!-- Profile Section -->
+           <div class="card text-center mb-3 p-3" style="background: rgba(255,255,255,0.85); border-radius: 18px; box-shadow: 0 8px 32px 0 rgba(31,38,135,0.15); backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.18);">
+           <div class="card-body">
+           {% if user.profile %}
+                <div style="width: 160px; height: 160px; background-color: #198754; border-radius: 50%; display: flex; justify-content: center; align-items: center; padding: 5px; margin: 0 auto;">
+                     <img src="{{ user.profile.url }}" alt="Profile Picture" 
+                     style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover;">
+                </div>
+                <h5 class="card-title" style="margin-top: 10px;">{{ user.name }}</h5>
+           {% else %}
+                <div style="width: 160px; height: 160px; background-color: #198754; border-radius: 50%; display: flex; justify-content: center; align-items: center; padding: 5px; margin: 0 auto;">
+                     <img src="{% static 'default.jpg' %}" alt="Default Profile" 
+                     style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover;">
+                </div>
+                <h5 class="text-muted" style="margin-top: 10px;">No profile uploaded</h5>
+            {% endif %}
+        </div>
+        </div>
+
+
+            <!-- Details Section -->
+            <div class="card bg-success text-white shadow-sm mb-3">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3">{{ user.name }}'s Details</h5>
+                    <p class="mb-1"><i class="bi bi-envelope"></i> {{ user.email }}</p>
+                    <p class="mb-1"><i class="bi bi-telephone"></i> {{ user.phone }}</p>
+                    <p class="mb-0"><i class="bi bi-geo-alt"></i> {{ user.address }}</p>
+                </div>
+            </div>
+
+            <!-- Update Profile Section -->
+            <div class="card shadow-sm mb-3 card-glass">
+                <div class="card-body">
+                    <h5 class="mb-3">Update Profile</h5>
+                    <button class="btn btn-outline-success w-100 mb-2 btn-toggle" 
+                            type="button" 
+                            data-bs-toggle="collapse" 
+                            data-bs-target="#updateProfileForm" 
+                            aria-expanded="false" 
+                            aria-controls="updateProfileForm">
+                        Show / Hide Profile Form
+                    </button>
+                    <div class="collapse fade-in" id="updateProfileForm">
+                        <form method="post" enctype="multipart/form-data" class="mt-3">
+                            {% csrf_token %}
+                            {{ profile_form.as_p }}
+                            <button type="submit" name="profile-submit" class="btn btn-success w-100">
+                                Update Profile
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Product Section -->
+            <div class="card shadow-sm card-glass">
+                <div class="card-body">
+                    <h5 class="mb-3">Add New Product</h5>
+                    <button class="btn btn-outline-primary w-100 mb-2 btn-toggle" 
+                            type="button" 
+                            data-bs-toggle="collapse" 
+                            data-bs-target="#addProductForm" 
+                            aria-expanded="false" 
+                            aria-controls="addProductForm">
+                        Show / Hide Product Form
+                    </button>
+                    <div class="collapse fade-in" id="addProductForm">
+                        <form method="post" enctype="multipart/form-data" class="mt-3">
+                            {% csrf_token %}
+                            {{ product_form.as_p }}
+                            <button type="submit" name="product-submit" class="btn btn-primary w-100">
+                                Add Product
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="col-md-8 rounded bg-light p-3">
+            <h3 class="mb-3">Your Products</h3>
+            <div class="row">
+                {% for product in user.products.all %}
+                <div class="col-md-4 mb-3">
+                    <div class="card shadow-sm card-glass">
+                        <a href="{% url 'update_product' product.id %}">
+                            <img src="{{ product.product_image.url }}" class="card-img-top product-img" alt="{{ product.product_name }}">
+                        </a>
+                        <div class="card-body text-center">
+                            <h5 class="card-title">{{ product.product_name }}</h5>
+                            <p class="card-text">${{ product.product_price }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <p>No products added yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock contents %}

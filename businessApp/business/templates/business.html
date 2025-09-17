@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block contents %}
+<div class="container">
+    <div class="jumbotron m-5 bg-light rounded text-white">
+        <h3 class="text-center text-success">Register Business man</h3>
+        <p class="text-center lead text-success">Regsiter business man to grow up the business</p>
+        {% if messages %}
+            {% for msg in messages %}
+                {% if msg.tags == "error" %}
+                    <div class="alert alert-danger">{{msg}}</div>
+                {% elif message.tags == "success" %}
+                    <div class="alert alert-success">{{msg}}</div>
+                {% else %}
+                    <div class="alert alert-secondary">{{msg}}</div>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="m-2 w-75 m-auto">
+                {{form.as_p}}
+            </div>
+            <div class="d-flex justify-content-center">
+                <button type="submit" class="btn btn-success text-white fw-bold">Register</button>
+            </div>
+            <div class="text-center">
+                <a href="{% url 'login' %}" class="text-decoration-none text-success">
+                    <i class="fa-solid fa-user-plus"></i> I have an account, <span class="text-danger">click here</span>
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock contents %}
