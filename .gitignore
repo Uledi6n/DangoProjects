@@ -1,21 +1,21 @@
-businessEnv/
+# Python
 __pycache__/
 *.pyc
 *.pyo
-*.sqlite3
-.env
+*.pyd
 
-# Virtual environment
+# Env
 businessEnv/
 venv/
-*.env
+.env
 
 # Django
+*.sqlite3
 db.sqlite3
-/staticfiles/
 /media/
 
-# Editor/OS files
+# IDE
 .vscode/
 .idea/
-.DS_Store
+*.log
+
